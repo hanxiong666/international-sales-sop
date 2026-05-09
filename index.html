@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>外贸业务员操作SOP</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #fff; color: #1d1d1f; line-height: 1.8; }
+    .container { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+    .meta { font-size: 13px; color: #86868b; margin-bottom: 44px; }
+
+    /* 大章节 */
+    .section { margin-bottom: 48px; }
+    .section-title {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #fff;
+      background: #1d1d1f; padding: 8px 16px;
+      border-radius: 6px; margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    /* 时间轴 */
+    .tl { border-left: 2px solid #e5e5e7; margin-left: 12px; padding-left: 24px; }
+    .tl-item { position: relative; margin-bottom: 22px; }
+    .tl-item::before {
+      content: '';
+      position: absolute; left: -31px; top: 6px;
+      width: 10px; height: 10px;
+      background: #1d1d1f; border-radius: 50%;
+    }
+    .tl-time { font-size: 12px; font-weight: 700; color: #86868b; margin-bottom: 3px; letter-spacing: 0.04em; }
+    .tl-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .tl-desc { font-size: 14px; color: #555; }
+
+    /* 步骤 */
+    .steps { counter-reset: step; }
+    .step { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+    .step-n {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #1d1d1f; color: #fff;
+      font-size: 13px; font-weight: 700;
+      text-align: center; line-height: 28px;
+      flex-shrink: 0;
+    }
+    .step-body { flex: 1; }
+    .step-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+    /* 表格 */
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0 16px; }
+    th { background: #f5f5f7; color: #1d1d1f; padding: 9px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #e5e5e7; }
+    td { padding: 9px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* 英文邮件框 */
+    .en-box {
+      background: #f7faff; border: 1px solid #d0e0f8;
+      border-radius: 8px; padding: 16px 20px;
+      font-size: 13px; line-height: 2;
+      color: #1a3050; margin: 10px 0 20px;
+      font-family: "SF Mono", "Menlo", "Courier New", monospace;
+    }
+    .en-label { font-size: 12px; font-weight: 700; color: #86868b; margin-bottom: 6px; letter-spacing: 0.06em; }
+
+    /* 提示框 */
+    .tip   { border-left: 3px solid #34c759; background: #f4fff6; padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 13.5px; margin: 10px 0 16px; }
+    .alert { border-left: 3px solid #ff3b30; background: #fff5f5; padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 13.5px; margin: 10px 0 16px; }
+    .note  { border-left: 3px solid #007aff; background: #f0f6ff; padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 13.5px; margin: 10px 0 16px; }
+
+    /* 标签 */
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+    .tag-g { background: #e6f9ec; color: #1a7a35; }
+    .tag-o { background: #fff3e0; color: #b35000; }
+    .tag-r { background: #ffecec; color: #cc0000; }
+
+    /* 核对清单 */
+    ul.check { list-style: none; padding: 0; }
+    ul.check li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f5f5f7; font-size: 14px; }
+    ul.check li:last-child { border-bottom: none; }
+    ul.check li::before { content: "☐"; color: #c7c7cc; flex-shrink: 0; font-size: 15px; }
+
+    /* 日报框 */
+    .report-box { background: #f5f5f7; border-radius: 8px; padding: 18px 22px; font-size: 14px; line-height: 2.2; }
+    .report-box b { color: #1d1d1f; }
+
+    hr { border: none; border-top: 1px solid #e5e5e7; margin: 40px 0; }
+    .page-break { page-break-before: always; }
+
+    @media print {
+      body { font-size: 12px; }
+      .container { padding: 20px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+<h1>外贸业务员操作SOP</h1>
+<p class="meta">阿里国际站 · 钛杯 + 保温杯 · 2026年5月 · 每天照这份做，不用自己判断</p>
+
+<!-- ===== 一、每日工作 ===== -->
+<div class="section">
+  <div class="section-title">一 · 每日工作流程</div>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-time">9:00</div>
+      <div class="tl-title">查询盘 + 分类</div>
+      <div class="tl-desc">打开国际站App，查所有新询盘。按下面的标准分三类，优质的立刻处理。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">9:00 – 11:00</div>
+      <div class="tl-title">回询盘</div>
+      <div class="tl-desc">优质询盘：30分钟内发完整报价单。普通询盘：用模板回复。低质询盘：简短回即可，不花时间深跟。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">11:00 – 12:00</div>
+      <div class="tl-title">跟进在途客户</div>
+      <div class="tl-desc">打开《客户跟进表》，检查每一个热单状态：已发报价2天未回→发跟进邮件；已寄样品5天→主动问收到没。拿不定主意的，写进今日日报"需要老板决策"那栏。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">14:00 – 16:00</div>
+      <div class="tl-title">产品页优化 + 下午询盘</div>
+      <div class="tl-desc">处理下午新询盘；每天花30分钟优化1个产品页（主图/标题/规格完整度）；整理今日待发样品单。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">16:00 – 17:00</div>
+      <div class="tl-title">P4P数据</div>
+      <div class="tl-desc">看今日点击数/询盘数；预算快用完的及时补；记下表现差的关键词（下周跟老板汇报）。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">17:30</div>
+      <div class="tl-title">填日报，发给老板</div>
+      <div class="tl-desc">按本文最后的格式填，准时发，不能漏。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">非工作时间</div>
+      <div class="tl-title">手机通知必须开</div>
+      <div class="tl-desc">欧美客户有时差，询盘可能晚上到。收到优质询盘，<strong>2小时内必须回复</strong>。超过8小时不回，平台会降权排名。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 二、询盘处理 ===== -->
+<div class="section">
+  <div class="section-title">二 · 询盘处理 SOP</div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <div class="step-title">判断询盘质量（看完30秒内定级）</div>
+        <table>
+          <tr><th>买家说了什么</th><th>判断</th><th>怎么处理</th></tr>
+          <tr><td>有具体产品规格 + 数量 + 定制需求</td><td><span class="tag tag-g">优质</span></td><td>30分钟内发完整报价单，记入🔴热单</td></tr>
+          <tr><td>主动问认证（LFGB / FDA）</td><td><span class="tag tag-g">优质</span></td><td>同上，这是欧美正规采购商</td></tr>
+          <tr><td>问MOQ / 交期 / 可否定制</td><td><span class="tag tag-o">中等</span></td><td>认真回，发产品资料+报价</td></tr>
+          <tr><td>只问 "best price"，无其他信息</td><td><span class="tag tag-r">低质</span></td><td>发标准模板，不深跟</td></tr>
+          <tr><td>MOQ要求极低（&lt;50pc）+ 极短交期</td><td><span class="tag tag-r">低质</span></td><td>说明最低MOQ，不再追</td></tr>
+          <tr><td>无公司名/无联系方式</td><td><span class="tag tag-r">低质</span></td><td>发模板回，不主动追</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <div class="step-title">用邮件模板回复（不要自己改结构，括号内容换成实际信息）</div>
+
+        <div class="en-label">📧 模板A · 标准询盘回复</div>
+        <div class="en-box">
+Subject: Re: Inquiry for [Product Name] – [Your Company Name]<br><br>
+Dear [Name],<br><br>
+Thank you for your inquiry.<br>
+We are a titanium &amp; stainless steel water bottle manufacturer in China, with LFGB / FDA / BPA-free certifications.<br><br>
+Please find our catalog attached.<br><br>
+To prepare a detailed quotation, could you share:<br>
+1. Which product(s) are you interested in?<br>
+2. Quantity (MOQ or target order qty)<br>
+3. Any customization needs (color / logo / packaging)?<br><br>
+Our titanium bottles are in stock — samples can be shipped within 3 business days.<br><br>
+Looking forward to your reply.<br><br>
+Best regards,<br>
+[Your Name] | [Company Name]<br>
+Tel: [phone] | WhatsApp: [number]
+        </div>
+
+        <div class="en-label">📧 模板B · 样品申请确认</div>
+        <div class="en-box">
+Dear [Name],<br><br>
+Thank you for your interest! Happy to send samples.<br><br>
+Sample details:<br>
+- Sample fee: USD [XX]/pc (deductible from future order)<br>
+- Shipping: at buyer's account (provide DHL/FedEx account no.), or we can quote<br>
+- Lead time: 3–5 business days (titanium bottles in stock)<br><br>
+Please confirm:<br>
+1. Which model(s) to sample?<br>
+2. Shipping address &amp; preferred courier<br><br>
+Best regards,<br>
+[Your Name]
+        </div>
+
+        <div class="en-label">📧 模板C · 跟进邮件（发出报价2天未回）</div>
+        <div class="en-box">
+Dear [Name],<br><br>
+Hope you're well. Following up on my quotation sent on [date].<br><br>
+Have you had a chance to review it?<br>
+Happy to adjust specs or pricing to better fit your needs.<br><br>
+Best regards,<br>
+[Your Name]
+        </div>
+
+        <div class="en-label">📧 模板D · 样品寄出后跟进（发货5天后）</div>
+        <div class="en-box">
+Dear [Name],<br><br>
+The samples were shipped on [date] via [DHL/FedEx], tracking no.: [XXXXXXXXXX].<br>
+They should arrive by [estimated date].<br><br>
+Please let me know once you receive them — I'd love to hear your feedback!<br><br>
+Best regards,<br>
+[Your Name]
+        </div>
+
+        <div class="en-label">📧 模板E · 非工作时间自动回复（设置在系统里，不用每次手发）</div>
+        <div class="en-box">
+Thank you for contacting us!<br>
+We have received your inquiry and will respond within 2 business hours.<br>
+Working hours: Mon–Fri 9:00–18:00 CST (UTC+8).<br>
+Looking forward to working with you!
+        </div>
+
+        <div class="note">💡 所有括号 [ ] 里的内容必须替换成实际信息再发出。带括号发出去是严重失误。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-body">
+        <div class="step-title">发报价单前核对清单（7项全有才能发）</div>
+        <ul class="check">
+          <li>产品主图（白底）+ 场景图</li>
+          <li>详细规格：材质 / 容量 / 尺寸 / 重量 / 保温时长</li>
+          <li>FOB阶梯价（500pc / 1000pc / 3000pc 三档）</li>
+          <li>MOQ说明（标准款 vs 定制款分开写）</li>
+          <li>交期（现货3-5天 / 定制款25-35天）</li>
+          <li>认证列表（LFGB / FDA / BPA-free）</li>
+          <li>定制选项（颜色 / logo / 包装 是否可做）</li>
+        </ul>
+        <div class="tip">✅ 加分项：附工厂实拍图2-3张，买家信任度明显提升。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">4</div>
+      <div class="step-body">
+        <div class="step-title">记入客户跟进表</div>
+        <p style="font-size:14px; margin-bottom:10px;">每个回复过的客户都要记。状态每天更新一次。</p>
+        <table>
+          <tr><th>状态</th><th>说明</th><th>跟进频率</th></tr>
+          <tr><td><span class="tag tag-r">🔴 热单</span></td><td>已发报价/已寄样，客户在回复</td><td>每2天跟进一次</td></tr>
+          <tr><td><span class="tag tag-o">🟡 跟进中</span></td><td>有来往但未到报价阶段</td><td>每3-4天</td></tr>
+          <tr><td>⚪ 冷却</td><td>发报价7天以上无回</td><td>每2周，换角度触达</td></tr>
+          <tr><td style="color:#ccc;">❌ 放弃</td><td>低质/3次无回/无意向</td><td>停止</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== 三、样品SOP ===== -->
+<div class="section">
+  <div class="section-title">三 · 样品处理 SOP</div>
+
+  <div class="tip">✅ 钛杯有现货！每次和客户提：<em>"Our titanium bottles are in stock, samples can be shipped within 3 business days."</em> — 大多数竞争对手要等3周出样品，这是真实优势，要主动说。</div>
+
+  <table>
+    <tr><th>步骤</th><th>你做什么</th><th>硬要求</th></tr>
+    <tr><td><strong>①确认需求</strong></td><td>客户同意要样品后，填写《样品申请单》：型号 / 数量 / 收货地址 / 寄送方式</td><td>当天完成</td></tr>
+    <tr><td><strong>②确认费用</strong></td><td>告知样品费+运费，客户提供快递账号或预付运费，确认后再出库</td><td>不能先发货再谈钱</td></tr>
+    <tr><td><strong>③出库拍照</strong></td><td>取货、装箱，<strong>快递前后各拍一张照片</strong>存档（防纠纷用）</td><td>不拍照不发出</td></tr>
+    <tr><td><strong>④发货通知</strong></td><td>DHL/FedEx发出，记录快递单号，当天发跟踪链接给客户</td><td>发出当天通知</td></tr>
+    <tr><td><strong>⑤主动跟进</strong></td><td>发货后5天：主动问收到没<br>收到后2天：问体验如何</td><td><strong>必须主动问，不能等</strong></td></tr>
+    <tr><td><strong>⑥记录结果</strong></td><td>结果只有三种：下单 / 无回应 / 有问题反馈，全记进跟进表</td><td>每次必须记</td></tr>
+  </table>
+
+  <div class="alert">⚠️ 样品寄出后7天内，跟进表里必须有一条跟进记录。没有记录 = 没有跟进 = 考核扣分。</div>
+</div>
+
+<!-- ===== 四、英语写不出来怎么办 ===== -->
+<div class="section">
+  <div class="section-title">四 · 英文写作辅助</div>
+
+  <p style="font-size:14px;">遇到复杂的英文沟通（定制参数 / 认证细节 / 价格谈判），不要自己硬写错了。按以下格式告诉Cola（AI），它帮你生成专业英文邮件：</p>
+
+  <div class="report-box" style="margin:14px 0;">
+    <b>格式：</b>"我需要给一个[国家]客户发邮件，他问[具体问题]，我想回答[你的意思]，帮我用专业外贸英文写"<br><br>
+    <b>例1：</b>"客户问能不能把MOQ从500改到200，我想说200可以但价格贵15%，帮我写"<br>
+    <b>例2：</b>"客户问LFGB认证是什么，我想解释一下，帮我写"<br>
+    <b>例3：</b>"客户说价格太贵，我想解释我们是工厂直供有认证，物有所值，帮我写"
+  </div>
+
+  <div class="note">💡 AI写完你看一遍，确认意思对，再发出去。不要不看就发。</div>
+</div>
+
+<!-- ===== 五、日报格式 ===== -->
+<div class="section">
+  <div class="section-title">五 · 日报格式（每天17:30前发给老板）</div>
+
+  <div class="report-box">
+    <b>【国际站日报】____年__月__日</b><br><br>
+    今日新增询盘：__ 条<br>
+    已回复：__ 条（回复率 __%）<br>
+    ⭐ 优质询盘：__ 条（客户名 + 国家 + 需求简述）<br><br>
+    当前 🔴 热单：__ 个（附客户名）<br>
+    今日寄出样品：__ 个（快递单号：____________）<br><br>
+    P4P今日花费：__ 元 / 带来询盘：__ 条<br><br>
+    <b>需要老板决策：</b><br>
+    ①______<br>
+    ②______<br><br>
+    明日重点：______
+  </div>
+
+  <div class="alert">⚠️ "需要老板决策"这栏不能空着不写——凡是你拿不定主意的（大客户/定制超出范围/价格特殊/买家提奇怪要求），都要写在这里，不要自己扛。</div>
+</div>
+
+<p style="text-align:center; color:#86868b; margin-top:60px; font-size:12px; padding-top:20px; border-top:1px solid #e5e5e7;">
+  内部文档 · 2026年5月
+</p>
+
+</div>
+</body>
+</html>
